@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wajh card studio</title>
+<meta name="claude:search" content="A phone app for designing the look of a payment card. Flick through 120 original card skins, edit patterns, colours, emblems, text or a photo, keep a wallet of designs, preview them at a reader, and export card art at Wallet size. English and Arabic. Also called a card skin maker, wallet card customizer or card art designer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="skins">
+<header>
+  <strong id="brand"><svg viewBox="0 0 40 26" aria-hidden="true"><rect width="40" height="26" rx="5" fill="currentColor"/><path d="M8 17c5 0 5-8 10-8s5 8 14 8" fill="none" stroke="var(--field)" stroke-width="3" stroke-linecap="round"/></svg><span data-t="brand">Wajh</span></strong>
+  <button id="lang" class="ghost" lang="ar">العربية</button>
+  <div id="mini"><button id="mtop"><div class="card"><canvas></canvas></div><span id="mname"></span></button><button id="madd" class="main" data-t="add">Add to wallet</button></div>
+</header>
+
+<main>
+  <section id="stage" aria-label="Card">
+    <div id="hero" tabindex="0" role="group" aria-roledescription="card" aria-describedby="hint">
+      <div class="card face"><canvas></canvas><i class="foil"></i><i class="glare"></i></div>
+      <div class="card face"><canvas></canvas><i class="foil"></i><i class="glare"></i></div>
+      <span id="digits" dir="ltr">•••• 1234</span>
+    </div>
+    <div id="stack"></div>
+    <p id="empty" data-t="starter">Starter picks. Add a skin and it replaces them.</p>
+    <h1 id="name" aria-live="polite"></h1>
+    <p id="hint" data-t="hint">Swipe the card to flick through skins</p>
+    <div id="acts">
+      <button id="shuffle" class="soft" data-t="shuffle">Surprise me</button>
+      <button id="add" class="main" data-t="add">Add to wallet</button>
+      <button id="tilt" class="soft" data-t="tilt" hidden>Tilt</button>
+    </div>
+  </section>
+
+  <section id="panel">
+    <nav aria-label="Views">
+      <button data-go="skins"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg><span data-t="skins">Skins</span></button>
+      <button data-go="studio"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/></svg><span data-t="studio">Studio</span></button>
+      <button data-go="wallet"><svg viewBox="0 0 24 24"><path d="M3 8a3 3 0 0 1 3-3h12v3"/><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M16 14h2"/></svg><span data-t="wallet">Wallet</span><b id="count" hidden></b></button>
+    </nav>
+
+    <div id="v-skins" class="view">
+      <div class="scroll" id="fams" role="group" aria-label="Collections"></div>
+      <div class="scroll" id="hues" role="group" aria-label="Colours"></div>
+      <div id="grid"></div>
+      <p id="none" hidden data-t="none">No skins match. Clear a filter to see more.</p>
+    </div>
+
+    <div id="v-studio" class="view">
+      <div class="row between"><h2 data-t="make">Make it yours</h2><div class="row"><button id="undo" class="sq" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"/></svg></button><button id="redo" class="sq" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5 5 0 0 0 0 10h3"/></svg></button></div></div>
+      <form id="ai" hidden><label for="idea" data-t="ai">Describe a card and Claude designs it</label><div class="row"><input id="idea" maxlength="200" autocomplete="off"><button class="main" id="aigo" data-t="go">Design</button></div><p id="aimsg" role="status"></p></form>
+      <fieldset><legend data-t="photo">Your own photo</legend><div class="row"><label class="btn soft" for="file" data-t="pick">Choose photo</label><input id="file" type="file" accept="image/*"><button id="nophoto" class="ghost" data-t="nophoto" hidden>Remove photo</button></div>
+        <div id="pctl" hidden><label class="sl"><span data-t="zoom">Zoom</span><input type="range" id="pz" min="1" max="3" step=".01"></label><label class="sl"><span data-t="px">Left to right</span><input type="range" id="px" min="0" max="1" step=".01"></label><label class="sl"><span data-t="py">Up and down</span><input type="range" id="py" min="0" max="1" step=".01"></label></div></fieldset>
+      <fieldset><legend data-t="pattern">Pattern</legend><div class="scroll" id="pats"></div><label class="sl"><span data-t="size">Size</span><input type="range" id="k" min=".6" max="1.8" step=".05"></label><button id="seed" class="soft" data-t="seed">New variation</button></fieldset>
+      <fieldset><legend data-t="colours">Colours</legend><div class="scroll" id="pals"></div><div class="row" id="wells"></div></fieldset>
+      <fieldset><legend data-t="finish">Finish</legend><div class="seg" id="fin"></div></fieldset>
+      <fieldset><legend data-t="border">Border</legend><div class="seg" id="bor"></div></fieldset>
+      <fieldset><legend data-t="emblem">Emblem</legend><div id="embs"></div><label class="sl"><span data-t="size">Size</span><input type="range" id="z" min=".5" max="2.2" step=".05"></label></fieldset>
+      <fieldset><legend><label for="n" data-t="text">Text on the card</label></legend><input id="n" maxlength="24" autocomplete="off"><p class="tip" data-t="texttip">Top corner, so it still shows when cards are stacked. Never put a card number here.</p><label class="check"><input type="checkbox" id="h"><span data-t="chip">Show a chip</span></label></fieldset>
+    </div>
+
+    <div id="v-wallet" class="view">
+      <h2 id="wname"></h2>
+      <div id="wacts"><button class="main" id="tap" data-t="tap">Preview at the reader</button><button class="soft" id="save" data-t="save">Save or put on iPhone</button><button class="soft" id="edit" data-t="edit">Edit in Studio</button><button class="soft" id="front" data-t="front">Move to front</button><button class="ghost" id="del" data-t="del">Remove</button></div>
+      <p class="tip" id="where"></p>
+    </div>
+  </section>
+</main>
+
+<dialog id="pay" aria-label="Preview">
+  <button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p id="demo" data-t="demo">Preview only, no payment is made</p>
+  <div class="card"><canvas></canvas><i class="glare"></i></div>
+  <div id="reader"><svg viewBox="0 0 120 120"><circle class="rip" cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="44"/><path d="M50 50q8 10 0 20M59 43q14 17 0 34M68 36q20 24 0 48"/></svg><p id="paymsg" role="status"></p><button id="again" class="soft" data-t="again">Play again</button></div>
+  <div id="peek"></div>
+</dialog>
+
+<dialog id="sheet" aria-labelledby="sh1">
+  <button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="sh1" data-t="sh1">Save your card</h2>
+  <img id="shot" alt="">
+  <p class="tip" data-t="hold">On a phone you can also press and hold the picture to save it.</p>
+  <div class="row"><button class="main" id="png" data-t="png">Save card image</button><button class="soft" id="wallp" data-t="wallp">Save as wallpaper</button></div>
+  <p id="smsg" role="status"></p>
+  <h2 data-t="real">Put it on your real card</h2>
+  <p data-t="r0">Apple gives apps no official way to change a bank card's picture. Your bank chooses it. Unofficial tools can swap it from a computer.</p>
+  <ol><li data-t="r1">Save the card image above. It is 1536 by 969 pixels, the size used for Wallet card art.</li><li data-t="r2">On a computer, open a card art tool and connect your iPhone by cable.</li><li data-t="r3">Choose your card there, pick this image and apply it.</li></ol>
+  <p><span data-t="tools">Open-source tools for this:</span> <a href="https://github.com/Mak5er/AirCard" rel="noopener">AirCard</a>, <a href="https://github.com/zhanggenlove/WalletCardSkin" rel="noopener">WalletCardSkin</a></p>
+  <p class="tip" data-t="risk">These tools are made by other people and were not tested here. Check that yours supports your iOS version and back up your iPhone first. An iOS update can stop them working or bring back the bank's picture. Apple Card cannot be changed this way.</p>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
