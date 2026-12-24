@@ -1,0 +1,424 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00289561F8639010C8F71285 /* index.html in Copy web */ = {isa = PBXBuildFile; fileRef = 74E7E3FAB0B9D23D23BEEF79 /* index.html */; };
+		0C96AE51DCC5FBB1FF4670C0 /* style.css in Copy web */ = {isa = PBXBuildFile; fileRef = 7D5448A2F129FFEFCBE04752 /* style.css */; };
+		175552200C6571BA42102917 /* app.js in Copy web */ = {isa = PBXBuildFile; fileRef = 696A3324B3039D9C1734F791 /* app.js */; };
+		3786C565C0C7ECC481A1F776 /* engine.js in Copy web */ = {isa = PBXBuildFile; fileRef = A368EC5AD7AEBEF30E0548D9 /* engine.js */; };
+		48D18A80583FEC045CB4147D /* alexandria-latin-ext-wght-normal.woff2 in Copy web/fonts */ = {isa = PBXBuildFile; fileRef = 9DA79E6E24A0930F1A932658 /* alexandria-latin-ext-wght-normal.woff2 */; };
+		552DE846E422DA154A7966F5 /* Vault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F7ED6D03CE8F765F22CC5C /* Vault.swift */; };
+		580AB323D763C907DE8A166B /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 7FAF1053F7CE9CF72CDC3897 /* InfoPlist.strings */; };
+		6895AAE6766D6CAAB67387A1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74113980EFF1DBCB2CC18412 /* AppDelegate.swift */; };
+		691239972C77EB1A68E11674 /* StudioViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06EB64B306DCB623B644574 /* StudioViewController.swift */; };
+		8D620E15362F7635535EEE76 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0C115CE9E7B5B3A94A7DBF4B /* Assets.xcassets */; };
+		8EFB990929BC08E2D52925B8 /* alexandria-arabic-wght-normal.woff2 in Copy web/fonts */ = {isa = PBXBuildFile; fileRef = 573FC39AFC234B5497D18AC1 /* alexandria-arabic-wght-normal.woff2 */; };
+		AC3914232ADB23C99F607D7C /* BundleFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8438CB7DFBCF82C7A09807F7 /* BundleFiles.swift */; };
+		AE2EC4443127E0375CE8FE83 /* alexandria-latin-wght-normal.woff2 in Copy web/fonts */ = {isa = PBXBuildFile; fileRef = 3E626A4D7AAD175F353FDACC /* alexandria-latin-wght-normal.woff2 */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1D4F8E61B82ED12BEA87E046 /* Copy web/fonts */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = web/fonts;
+			dstSubfolderSpec = 7;
+			files = (
+				8EFB990929BC08E2D52925B8 /* alexandria-arabic-wght-normal.woff2 in Copy web/fonts */,
+				48D18A80583FEC045CB4147D /* alexandria-latin-ext-wght-normal.woff2 in Copy web/fonts */,
+				AE2EC4443127E0375CE8FE83 /* alexandria-latin-wght-normal.woff2 in Copy web/fonts */,
+			);
+			name = "Copy web/fonts";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		583974FAE3FACA1DD291ED47 /* Copy web */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = web;
+			dstSubfolderSpec = 7;
+			files = (
+				00289561F8639010C8F71285 /* index.html in Copy web */,
+				0C96AE51DCC5FBB1FF4670C0 /* style.css in Copy web */,
+				3786C565C0C7ECC481A1F776 /* engine.js in Copy web */,
+				175552200C6571BA42102917 /* app.js in Copy web */,
+			);
+			name = "Copy web";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0C115CE9E7B5B3A94A7DBF4B /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		39F7ED6D03CE8F765F22CC5C /* Vault.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Vault.swift; sourceTree = "<group>"; };
+		3E626A4D7AAD175F353FDACC /* alexandria-latin-wght-normal.woff2 */ = {isa = PBXFileReference; includeInIndex = 1; path = "alexandria-latin-wght-normal.woff2"; sourceTree = "<group>"; };
+		573FC39AFC234B5497D18AC1 /* alexandria-arabic-wght-normal.woff2 */ = {isa = PBXFileReference; includeInIndex = 1; path = "alexandria-arabic-wght-normal.woff2"; sourceTree = "<group>"; };
+		696A3324B3039D9C1734F791 /* app.js */ = {isa = PBXFileReference; includeInIndex = 1; path = app.js; sourceTree = "<group>"; };
+		74113980EFF1DBCB2CC18412 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		74E7E3FAB0B9D23D23BEEF79 /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; path = index.html; sourceTree = "<group>"; };
+		7D5448A2F129FFEFCBE04752 /* style.css */ = {isa = PBXFileReference; includeInIndex = 1; path = style.css; sourceTree = "<group>"; };
+		8438CB7DFBCF82C7A09807F7 /* BundleFiles.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BundleFiles.swift; sourceTree = "<group>"; };
+		9DA79E6E24A0930F1A932658 /* alexandria-latin-ext-wght-normal.woff2 */ = {isa = PBXFileReference; includeInIndex = 1; path = "alexandria-latin-ext-wght-normal.woff2"; sourceTree = "<group>"; };
+		A368EC5AD7AEBEF30E0548D9 /* engine.js */ = {isa = PBXFileReference; includeInIndex = 1; path = engine.js; sourceTree = "<group>"; };
+		A84E2BECF1F83037571550D4 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		DD3220497A94EDBA0FE1D92B /* ar */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E679DE01ACFCF5CFE4D83B95 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		F06EB64B306DCB623B644574 /* StudioViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioViewController.swift; sourceTree = "<group>"; };
+		F63CEB0F7B2CAF99A9036388 /* Wajh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wajh.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3F53324CEA70F3FF9627A270 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		245461197CEC458105590A9A /* Wajh */ = {
+			isa = PBXGroup;
+			children = (
+				74113980EFF1DBCB2CC18412 /* AppDelegate.swift */,
+				F06EB64B306DCB623B644574 /* StudioViewController.swift */,
+				8438CB7DFBCF82C7A09807F7 /* BundleFiles.swift */,
+				39F7ED6D03CE8F765F22CC5C /* Vault.swift */,
+				7FAF1053F7CE9CF72CDC3897 /* InfoPlist.strings */,
+				0C115CE9E7B5B3A94A7DBF4B /* Assets.xcassets */,
+			);
+			name = Wajh;
+			path = Wajh;
+			sourceTree = "<group>";
+		};
+		2AD314B00970817B5EA412EB /* Web studio */ = {
+			isa = PBXGroup;
+			children = (
+				6096063D42A54352B8FB99CD /* fonts */,
+				74E7E3FAB0B9D23D23BEEF79 /* index.html */,
+				7D5448A2F129FFEFCBE04752 /* style.css */,
+				A368EC5AD7AEBEF30E0548D9 /* engine.js */,
+				696A3324B3039D9C1734F791 /* app.js */,
+			);
+			name = "Web studio";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		36000E92B9EE35D7A77C4A97 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F63CEB0F7B2CAF99A9036388 /* Wajh.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		55E5C4FC78B6D1A2254E72F7 = {
+			isa = PBXGroup;
+			children = (
+				36000E92B9EE35D7A77C4A97 /* Products */,
+				245461197CEC458105590A9A /* Wajh */,
+				2AD314B00970817B5EA412EB /* Web studio */,
+			);
+			sourceTree = "<group>";
+		};
+		6096063D42A54352B8FB99CD /* fonts */ = {
+			isa = PBXGroup;
+			children = (
+				573FC39AFC234B5497D18AC1 /* alexandria-arabic-wght-normal.woff2 */,
+				9DA79E6E24A0930F1A932658 /* alexandria-latin-ext-wght-normal.woff2 */,
+				3E626A4D7AAD175F353FDACC /* alexandria-latin-wght-normal.woff2 */,
+			);
+			name = fonts;
+			path = fonts;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3904432BE947DD14C6AF1050 /* Wajh */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F89F4471E9DB56299815BED6 /* Build configuration list for PBXNativeTarget "Wajh" */;
+			buildPhases = (
+				3C27A053E44413ABA8336A8F /* Sources */,
+				3F53324CEA70F3FF9627A270 /* Frameworks */,
+				20B8AC3B5B71A8513B1EFF64 /* Resources */,
+				583974FAE3FACA1DD291ED47 /* Copy web */,
+				1D4F8E61B82ED12BEA87E046 /* Copy web/fonts */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Wajh;
+			productName = Wajh;
+			productReference = F63CEB0F7B2CAF99A9036388 /* Wajh.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2117F099DBDBB94B64E563AB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = FEBBC4EF4277702B761A1B50 /* Build configuration list for PBXProject "Wajh" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ar,
+				Base,
+			);
+			mainGroup = 55E5C4FC78B6D1A2254E72F7;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 36000E92B9EE35D7A77C4A97 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3904432BE947DD14C6AF1050 /* Wajh */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		20B8AC3B5B71A8513B1EFF64 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D620E15362F7635535EEE76 /* Assets.xcassets in Resources */,
+				580AB323D763C907DE8A166B /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3C27A053E44413ABA8336A8F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6895AAE6766D6CAAB67387A1 /* AppDelegate.swift in Sources */,
+				691239972C77EB1A68E11674 /* StudioViewController.swift in Sources */,
+				AC3914232ADB23C99F607D7C /* BundleFiles.swift in Sources */,
+				552DE846E422DA154A7966F5 /* Vault.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		7FAF1053F7CE9CF72CDC3897 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A84E2BECF1F83037571550D4 /* en */,
+				DD3220497A94EDBA0FE1D92B /* ar */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		3F2E8FE587DACE44874C98D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Wajh;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Wajh uses the camera only when you take a picture to put on a card.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Wajh saves the card images and wallpapers you make to Photos.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.wajh.cardstudio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		77F45DEE161CD9AEDD1E3D03 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8485E26B3433162347A7394C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BFF623DAE51FAFA8AF503C0B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Wajh;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Wajh uses the camera only when you take a picture to put on a card.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Wajh saves the card images and wallpapers you make to Photos.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.wajh.cardstudio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F89F4471E9DB56299815BED6 /* Build configuration list for PBXNativeTarget "Wajh" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3F2E8FE587DACE44874C98D3 /* Release */,
+				BFF623DAE51FAFA8AF503C0B /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FEBBC4EF4277702B761A1B50 /* Build configuration list for PBXProject "Wajh" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				77F45DEE161CD9AEDD1E3D03 /* Debug */,
+				8485E26B3433162347A7394C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2117F099DBDBB94B64E563AB /* Project object */;
+}

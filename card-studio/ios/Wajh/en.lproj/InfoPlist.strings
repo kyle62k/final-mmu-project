@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Wajh";
+"NSPhotoLibraryAddUsageDescription" = "Wajh saves the card images and wallpapers you make to Photos.";
+"NSCameraUsageDescription" = "Wajh uses the camera only when you take a picture to put on a card.";
