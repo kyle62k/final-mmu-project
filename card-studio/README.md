@@ -18,6 +18,10 @@ Open http://localhost:8000. Hosted on any HTTPS static host, it can be added to 
 
 `ios/Wajh.xcodeproj` wraps the same studio in an iPhone app (iOS 16 or later). It works offline, moves the card's light as you tilt the phone, saves to Photos, shares or AirDrops the card image, and keeps the wallet on the phone. "Describe a card" needs claude.ai, so it is not in the app.
 
+The quick way, with Xcode installed, your Apple ID added in Xcode > Settings > Accounts and the iPhone connected by USB: run `bash card-studio/ios/install.sh`. It builds, installs and opens the app, or says what is missing.
+
+By hand:
+
 1. On a Mac, open `ios/Wajh.xcodeproj` in Xcode. Keep the whole `card-studio` folder together, because the project uses the web files beside it.
 2. In Xcode, Settings > Accounts, add your Apple ID.
 3. Click the blue Wajh project, then the Wajh target > Signing & Capabilities, and choose your Team. If Xcode says the bundle identifier is taken, change `app.wajh.cardstudio` to one of your own.
