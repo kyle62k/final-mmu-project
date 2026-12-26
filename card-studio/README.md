@@ -2,7 +2,7 @@
 
 A phone-first web app for designing the face of a payment card. English and Arabic, no build step, no server.
 
-- 120 original skins (20 patterns, 13 palettes), all drawn in code, so exports stay sharp.
+- 80 original engraved metal skins (10 styles on 8 metals), all drawn in code, so exports stay sharp. Studio also has 20 more patterns.
 - Studio: pattern, colours, finish, border, emblem, text or your own photo, with undo and redo.
 - Wallet of saved designs, with a preview at a reader. The preview never makes a payment.
 - Exports a 1536 x 969 PNG (the size used for Wallet card art) and a phone wallpaper.
@@ -36,7 +36,7 @@ Apple has no public way for an app to change a bank card's picture in Wallet. Th
 
 ## Files
 
-- `engine.js` draws a card from a small design object. Add a pattern to `ART` and `FAM` to get new skins.
+- `engine.js` draws a card from a small design object. Add a style to `ART` and `LUX` to get new skins.
 - `app.js` holds the screens, wallet, export and both languages. "Describe a card" appears only when the page runs inside claude.ai.
 - `ios/Wajh` is the iPhone app: `StudioViewController.swift` (page, tilt, Photos, sharing), `Vault.swift` (saved wallet), `BundleFiles.swift` (serves the web files offline).
 - `fonts` holds Alexandria, under the SIL Open Font License in `fonts/OFL.txt`.

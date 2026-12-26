@@ -20,11 +20,11 @@ const clean = d => { d = d || {}; const o = {
 const same = (a, b) => JSON.stringify(clean(a)) === JSON.stringify(clean(b));
 
 let lang = store.get('lang') || (/^ar/i.test(navigator.language) ? 'ar' : 'en'), view = 'skins';
-let cur = clean(store.get('draft') || DESIGNS.find(x => x.id === 'sadu-crimson').d), past = [], next = [];
+let cur = clean(store.get('draft') || DESIGNS.find(x => x.id === 'falcon-black').d), past = [], next = [];
 let cards = (store.get('cards') || []).map(x => ({ id: String(x.id), o: +x.o || 0, d: clean(x.d), u: x.u })), sel = null, fam = '', hue = '';
 let db = null, home = '', dl = null, ask = null;
 const t = k => (lang === 'ar' ? AR[k] : EN[k]) ?? EN[k], L = a => a[lang === 'ar' ? 1 : 0];
-const title = d => { const x = !d.ph && DESIGNS.find(x => x.d.f === d.f && x.d.c.join() === d.c.join()); return x ? (lang === 'ar' ? `${L(FAM[x.d.f])} ${L(PAL[x.p])}` : `${L(PAL[x.p])} ${L(FAM[x.d.f]).toLowerCase()}`) : d.n || t('custom'); };
+const title = d => { const p = !d.ph && Object.values(PAL).find(v => v.slice(2).join() === d.c.join()); return p ? (lang === 'ar' ? `${L(FAM[d.f])} ${L(p)}` : `${L(p)} ${L(FAM[d.f]).toLowerCase()}`) : d.n || t('custom'); };
 const newCard = () => { const c = document.createElement('div'); c.className = 'card'; c.append(document.createElement('canvas')); return c; };
 
 /* The page takes its colour from the card: dark cards sit on a lit field, pale cards on a deep one. */
@@ -58,8 +58,8 @@ function put(d, dir, keep) { if (!keep) { past.push(cur); if (past.length > 60) 
 const list = () => DESIGNS.filter(x => (!fam || x.d.f === fam) && (!hue || x.p === hue));
 const lazy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { lazy.unobserve(e.target); paint(e.target.querySelector('canvas'), DESIGNS.find(x => x.id === e.target.dataset.id).d, 400); } }), { rootMargin: '300px' });
 function skins() {
-  $('fams').replaceChildren(...[['', [EN.all, AR.all]], ...Object.entries(FAM)].map(([k, v]) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = L(v); b.setAttribute('aria-pressed', fam === k); b.onclick = () => { fam = k; $$('.chip', $('fams')).forEach(x => x.setAttribute('aria-pressed', x === b)); grid(); }; return b; }));
-  $('hues').replaceChildren(...Object.entries(PAL).map(([k, v]) => { const b = document.createElement('button'); b.className = 'dot'; b.style.background = `linear-gradient(135deg,${v[2]} 50%,${v[3]} 50%)`; b.ariaLabel = L(v); b.title = L(v); b.setAttribute('aria-pressed', hue === k); b.onclick = () => { hue = hue === k ? '' : k; $$('.dot', $('hues')).forEach(x => x.setAttribute('aria-pressed', x === b && !!hue)); grid(); }; return b; }));
+  $('fams').replaceChildren(...[['', [EN.all, AR.all]], ...Object.entries(LUX)].map(([k, v]) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = L(v); b.setAttribute('aria-pressed', fam === k); b.onclick = () => { fam = k; $$('.chip', $('fams')).forEach(x => x.setAttribute('aria-pressed', x === b)); grid(); }; return b; }));
+  $('hues').replaceChildren(...Object.entries(MET).map(([k, v]) => { const b = document.createElement('button'); b.className = 'dot'; b.style.background = `linear-gradient(135deg,${v[2]} 50%,${v[3]} 50%)`; b.ariaLabel = L(v); b.title = L(v); b.setAttribute('aria-pressed', hue === k); b.onclick = () => { hue = hue === k ? '' : k; $$('.dot', $('hues')).forEach(x => x.setAttribute('aria-pressed', x === b && !!hue)); grid(); }; return b; }));
   grid();
 }
 function grid() {
@@ -88,7 +88,7 @@ $('shuffle').onclick = () => {
 /* Studio */
 const press = (box, items, key, make) => $(box).replaceChildren(...items.map(([k, v]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; make(b, v, k); b.onclick = () => put({ ...cur, [key]: k, ...(key === 'f' ? { ph: null } : {}) }); return b; }));
 function studio() {
-  press('pats', Object.entries(FAM), 'f', (b, v) => { const s = document.createElement('span'); s.textContent = L(v); b.append(newCard(), s); });
+  press('pats', Object.entries({ ...LUX, ...FAM }), 'f', (b, v) => { const s = document.createElement('span'); s.textContent = L(v); b.append(newCard(), s); });
   press('fin', Object.entries(FIN), 'm', (b, v) => { b.className = 'chip'; b.textContent = L(v); }); press('bor', Object.entries(BOR), 'b', (b, v) => { b.className = 'chip'; b.textContent = L(v); });
   press('embs', Object.entries(EMB), 'e', (b, v, k) => { b.ariaLabel = b.title = L(v); if (v[2]) b.innerHTML = `<svg viewBox="0 0 100 100"><path d="${v[2]}"/></svg>`; else b.textContent = k === 'mono' ? (lang === 'ar' ? 'أ ب' : 'AB') : L(v); });
   $('pals').replaceChildren(...Object.entries(PAL).map(([k, v]) => { const b = document.createElement('button'); b.className = 'dot'; b.dataset.k = v.slice(2).join(); b.style.background = `conic-gradient(${v.slice(2).map((c, i) => `${c} ${i * 25}% ${i * 25 + 25}%`).join()})`; b.ariaLabel = b.title = L(v); b.onclick = () => put({ ...cur, c: v.slice(2) }); return b; }));
@@ -109,11 +109,11 @@ $('nophoto').onclick = () => put({ ...cur, ph: null });
 $('file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f); try { const i = await loadPhoto(u), s = Math.min(1, 1536 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * s; c.height = i.height * s; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); put({ ...cur, ph: c.toDataURL('image/jpeg', .84), px: .5, py: .5, pz: 1 }); } catch { toast(t('badphoto')); } photos.delete(u); URL.revokeObjectURL(u); };
 $('ai').onsubmit = async e => {
   e.preventDefault(); const q = $('idea').value.trim() || t('idea'); $('aigo').disabled = true; $('aimsg').textContent = t('thinking');
-  try { const r = await ask.json(`Design the face of a card for this idea: ${JSON.stringify(q)}\nAnswer with JSON only: {"f":pattern,"c":[4 hex colours],"k":pattern size 0.6-1.8,"m":finish,"e":emblem,"z":emblem size 0.5-2.2,"b":border,"n":short text or ""}\npattern: ${Object.keys(FAM).join(', ')} (sadu = Bedouin weaving, zellige = star tiles, night = stars and moon, contour = map lines, facet = low-poly, blocks = Bauhaus shapes)\nfinish: ${Object.keys(FIN).join(', ')}\nemblem: ${Object.keys(EMB).join(', ')} (mono = initials of n)\nborder: ${Object.keys(BOR).join(', ')}\nColours are #rrggbb in this order: deep base, mid tone, accent, line colour. Line must contrast strongly with base. Use "none" for emblem unless it helps. Only fill n if the idea asks for words.`, { cache: false });
+  try { const r = await ask.json(`Design the face of a card for this idea: ${JSON.stringify(q)}\nAnswer with JSON only: {"f":pattern,"c":[4 hex colours],"k":pattern size 0.6-1.8,"m":finish,"e":emblem,"z":emblem size 0.5-2.2,"b":border,"n":short text or ""}\npattern: ${Object.keys(FAM).join(', ')} (sadu = Bedouin weaving, zellige = star tiles, night = stars and moon, contour = map lines, facet = low-poly, blocks = Bauhaus shapes; pure, falcon, oasis, rosebud, crescent, strap = arabesque, orbit, rays, lines and meadow are engraved metal cards)\nfinish: ${Object.keys(FIN).join(', ')}\nemblem: ${Object.keys(EMB).join(', ')} (mono = initials of n)\nborder: ${Object.keys(BOR).join(', ')}\nColours are #rrggbb in this order: deep base, mid tone, accent, line colour. Line must contrast strongly with base. Use "none" for emblem unless it helps. Only fill n if the idea asks for words.`, { cache: false });
     if (!FAM[r?.f]) throw 0; put({ ...r, s: Math.floor(Math.random() * 1e6) }, 1); $('aimsg').textContent = ''; } catch { $('aimsg').textContent = t('aifail'); } $('aigo').disabled = false; };
 
 /* Wallet: the last card is at the front */
-const starters = ['sadu-crimson', 'metal-silver', 'zellige-emerald', 'night-lapis'].map(id => ({ id: 's-' + id, d: clean(DESIGNS.find(x => x.id === id).d) }));
+const starters = ['oasis-yellow', 'strap-green', 'rosebud-blush', 'falcon-black'].map(id => ({ id: 's-' + id, d: clean(DESIGNS.find(x => x.id === id).d) }));
 const shown = () => cards.length ? cards : starters;
 function wallet() {
   const xs = shown(); if (!xs.some(x => x.id === sel)) sel = xs[xs.length - 1].id;

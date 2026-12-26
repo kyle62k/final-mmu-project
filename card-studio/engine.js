@@ -41,12 +41,38 @@ const FAM = {
   dots:    ['Dots', 'نقاط',       'crimson citrus onyx lapis ice pearl'],
   maze:    ['Maze', 'متاهة',      'gold emerald onyx plum silver sea'],
 };
+/* The app's own collection: ten engraved styles on eight metals. FAM above stays as Studio patterns, so saved cards still open. */
+const MET = {
+  black:   ['Black', 'أسود',      '#0d0d0f', '#3a3b41', '#8f8c86', '#ddd6c8'],
+  platinum:['Platinum', 'بلاتيني', '#a4a8af', '#eff1f3', '#5d636b', '#1a1e23'],
+  yellow:  ['Gold', 'ذهبي',       '#a87a22', '#f6e0a0', '#6b4710', '#2a1903'],
+  blush:   ['Rose gold', 'ذهبي وردي', '#c58270', '#f9dccf', '#7c3d30', '#32130c'],
+  green:   ['Green', 'أخضر',      '#0a3528', '#33805f', '#b9d3bd', '#edf5e9'],
+  steel:   ['Blue steel', 'فولاذي أزرق', '#0e1f3a', '#416c9c', '#a9c2dc', '#edf4fc'],
+  bronze:  ['Bronze', 'برونزي',   '#432513', '#aa6d41', '#e6b98c', '#fdeedb'],
+  wine:    ['Wine', 'خمري',       '#350813', '#8f2a44', '#e0a1a9', '#fdeaea'],
+};
+Object.assign(PAL, MET);
+const LUX = {
+  pure:     ['Pure', 'سادة'],
+  falcon:   ['Falcon', 'صقر'],
+  oasis:    ['Oasis', 'واحة'],
+  rosebud:  ['Bloom', 'زهرة'],
+  crescent: ['Crescent', 'هلال'],
+  strap:    ['Arabesque', 'أرابيسك'],
+  orbit:    ['Orbit', 'مدار'],
+  rays:     ['Rays', 'أشعة'],
+  lines:    ['Lines', 'خطوط'],
+  meadow:   ['Meadow', 'مرج'],
+};
+for (const k in LUX) LUX[k][2] = Object.keys(MET).join(' ');
 const LOOK = { metal: { m: 'metal', b: 'engraved' }, rosette: { m: 'metal', b: 'engraved', e: 'star' }, facet: { m: 'holo' }, aurora: { m: 'holo' }, carbon: { b: 'line' }, night: { m: 'gloss' }, marble: { m: 'gloss' } };
-const DESIGNS = Object.entries(FAM).flatMap(([f, v], i) => v[2].split(' ').map((p, j) => ({
+const DESIGNS = Object.entries(LUX).flatMap(([f, v], i) => v[2].split(' ').map((p, j) => ({
   id: f + '-' + p, p,
-  d: { f, c: PAL[p].slice(2), s: 11 + i * 37 + j * 101, k: 1, m: 'matte', e: 'none', z: 1, n: '', b: 'none', h: false, ...LOOK[f] },
+  d: { f, c: PAL[p].slice(2), s: 11 + i * 37, k: 1, m: 'matte', e: 'none', z: 1, n: '', b: 'none', h: false, ...LOOK[f] },
 })));
 
+Object.assign(FAM, LUX);
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const rgba = (h, a) => `rgba(${hex(h)},${a})`;
 const mix = (a, b, t) => { const x = hex(a), y = hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
@@ -198,6 +224,95 @@ const ART = {
   },
 };
 
+/* Metal ground: a rolled sheet with fine brushing and a machined edge. */
+function sheet(g, [d, m, a, l], r) {
+  const dk = lum(d) < .15, q = dk ? mix(d, m, .75) : m; fill(g, dk ? lin(g, 0, 0, W, H, mix(d, m, .5), d, q, d, mix(d, m, .55)) : lin(g, 0, 0, W, H, mix(d, m, .7), d, q, mix(d, m, .35), q, d));
+  for (let i = 0; i < 620; i++) { g.fillStyle = r() < .5 ? `rgba(255,255,255,${r() * (dk ? .045 : .13)})` : `rgba(0,0,0,${r() * .07})`; g.fillRect(r() * W - 500, r() * H, 500 + r() * 1300, .7 + r() * 1.8); }
+  g.lineWidth = 9; g.strokeStyle = lin(g, 0, 0, W, H, 'rgba(255,255,255,.55)', 'rgba(255,255,255,.05)', 'rgba(0,0,0,.35)'); rr(g, 5, 5, W - 10, H - 10, 58); g.stroke();
+}
+/* Banknote-style engraving: a tonal drawing becomes lines that swell where the picture needs ink. */
+function engrave(g, c, draw, { gap = 8, bend = 0, a = .92 } = {}) {
+  gap = Math.max(gap, 3.6 / g.getTransform().a);   // wider lines on small previews, so they do not shimmer
+  const mw = 768, mh = 485, cv = document.createElement('canvas'); cv.width = mw; cv.height = mh; const q = cv.getContext('2d', { willReadFrequently: true }); q.scale(mw / W, mh / H); draw(q);
+  const px = q.getImageData(0, 0, mw, mh).data, ink = lum(c[3]) > lum(c[0]), T = (x, y) => { x = x * mw / W | 0; y = y * mh / H | 0; if (x < 0 || y < 0 || x >= mw || y >= mh) return 0; const i = (y * mw + x) * 4, A = px[i + 3] / 255, v = px[i] / 255; return A * (ink ? v : 1 - v); };
+  g.fillStyle = rgba(c[3], a); g.beginPath();
+  for (let y = -60; y < H + 60; y += gap) { let run = []; const end = () => { if (run.length > 1) { run.forEach(([x, v, h], i) => i ? g.lineTo(x, v - h) : g.moveTo(x, v - h)); for (let i = run.length - 1; i >= 0; i--) g.lineTo(run[i][0], run[i][1] + run[i][2]); g.closePath(); } run = []; };
+    for (let x = 0; x <= W; x += 5) { const v = y + Math.sin(x / 210 + y / 260) * bend, t = T(x, v); if (t < .05) end(); else run.push([x, v, t * gap * .47]); } end(); }
+  g.fill();
+}
+const grey = v => `rgb(${[v, v, v].map(x => Math.round(x * 255))})`;
+Object.assign(ART, {
+  pure(g, c, r) { sheet(g, c, r); },
+  falcon(g, c, r, k) {
+    sheet(g, c, r);
+    engrave(g, c, q => {
+      q.translate(W * .6, H * .52); q.scale(1.5 * k, 1.5 * k); q.translate(-300, -360);
+      q.save(); q.clip(new Path2D('M116 246C158 186 232 146 318 146 424 148 496 214 530 316 562 424 650 560 800 660L820 900 60 900C120 780 184 640 196 520 200 462 190 420 168 392 150 372 134 356 124 340 106 334 94 344 84 366 62 324 72 270 116 246Z'));
+      q.fillStyle = lin(q, 130, 260, 640, 560, grey(.98), grey(.7), grey(.3)); q.fillRect(0, 0, 900, 900);
+      // dark cap that runs down the nape
+      q.fillStyle = lin(q, 200, 140, 560, 420, grey(.5), grey(.24), grey(.12)); q.fill(new Path2D('M110 244C150 170 236 134 330 140 440 146 512 220 548 330 580 430 680 560 830 660L700 700C600 600 530 500 486 410 452 340 400 296 336 276 280 260 230 246 190 240 160 236 134 238 110 244Z'));
+      // cheek stripe
+      q.fillStyle = grey(.08); q.fill(new Path2D('M200 274C226 284 252 296 268 320 284 350 282 396 262 446 252 410 238 378 220 350 206 326 198 300 200 274Z'));
+      // breast bars
+      q.strokeStyle = grey(.14); q.lineCap = 'round'; for (let j = 0; j < 15; j++) for (let i = 0; i < 13; i++) { const x = 176 + i * 40 + (j % 2) * 20 + j * 4, y = 470 + j * 26; q.lineWidth = 4 + j * .55; q.beginPath(); q.moveTo(x - 12, y - 3); q.quadraticCurveTo(x, y + 9, x + 12, y - 3); q.stroke(); }
+      // beak: short, deep and hooked
+      q.fillStyle = lin(q, 76, 250, 128, 366, grey(.7), grey(.04)); q.fill(new Path2D('M128 240C98 246 70 272 70 310 70 336 76 354 86 370 96 346 110 334 128 342 138 312 140 272 128 240Z'));
+      q.fillStyle = grey(1); q.fill(new Path2D('M130 238C114 242 102 250 95 260 112 264 124 276 131 294 138 272 138 254 130 238Z')); disc(q, 117, 258, 5, grey(.02)); q.strokeStyle = grey(.02); q.lineWidth = 6; q.stroke(new Path2D('M124 322C146 324 168 332 186 348'));
+      q.restore();
+      disc(q, 218, 268, 30, grey(1)); disc(q, 218, 269, 23, grey(0)); disc(q, 210, 262, 7, grey(1));
+      q.fillStyle = grey(0); q.fill(new Path2D('M150 238 252 240 282 268 246 256 200 250 156 250Z'));   // brow
+    }, { gap: 7, bend: 14 });
+  },
+  oasis(g, c, r, k) {
+    sheet(g, c, r);
+    engrave(g, c, q => {
+      const dark = lum(c[3]) > lum(c[0]), v = x => grey(dark ? x : 1 - x); q.fillStyle = lin(q, 0, 0, 0, H * .7, v(.07), v(.24)); q.fillRect(0, 0, W, H);
+      disc(q, W * .7, H * .36, 150 * k, v(1));
+      for (let i = 0; i < 4; i++) { const y0 = H * (.56 + i * .12), ph = i * 2.1 + 1, Y = x => y0 + Math.sin(x / W * 5 + ph) * (54 - i * 6) + Math.sin(x / W * 2.3 + ph) * 34; q.beginPath(); q.moveTo(0, H); for (let x = 0; x <= W; x += 16) q.lineTo(x, Y(x)); q.lineTo(W, H); q.fillStyle = lin(q, 0, y0 - 90, 0, y0 + 170, v(.8), v(.3), v(.08)); q.fill(); }
+      const palm = (x, y, h, b) => { const tx = x + b * h, ty = y - h, w = v(1); q.strokeStyle = w; q.lineCap = 'round'; q.lineWidth = h * .045; q.beginPath(); q.moveTo(x, y); q.quadraticCurveTo(x + b * h * .1, y - h * .6, tx, ty); q.stroke(); for (let i = 0; i < 11; i++) { const t = -Math.PI * 1.08 + i * Math.PI * 1.16 / 10, L = h * .46, ex = tx + Math.cos(t) * L, ey = ty + Math.sin(t) * L * .5 + L * .34, cx = tx + Math.cos(t) * L * .55, cy = ty + Math.sin(t) * L * .9 - L * .12; q.fillStyle = w; q.beginPath(); q.moveTo(tx, ty); q.quadraticCurveTo(cx, cy - h * .035, ex, ey); q.quadraticCurveTo(cx, cy + h * .075, tx, ty); q.fill(); } };
+      palm(W * .2, H * .86, 520 * Math.sqrt(k), .1); palm(W * .31, H * .84, 380 * Math.sqrt(k), -.06); palm(W * .1, H * .9, 330 * Math.sqrt(k), -.12);
+    }, { gap: 8, bend: 0 });
+  },
+  rosebud(g, c, r, k) {
+    sheet(g, c, r);
+    engrave(g, c, q => {
+      q.translate(W * .72, H * .5); q.scale(k, k);
+      const petal = (R, w, t, v0, v1) => { q.save(); q.rotate(t); q.beginPath(); q.moveTo(0, 0); q.bezierCurveTo(R * .3, -w, R * .92, -w * 1.15, R, -w * .12); q.bezierCurveTo(R * 1.02, w * .5, R * .5, w * 1.05, 0, 0); q.fillStyle = lin(q, 0, 0, R, 0, grey(v0), grey((v0 + v1) / 2), grey(v1)); q.fill(); q.strokeStyle = grey(.02); q.lineWidth = 7; q.stroke(); q.restore(); };
+      [[560, 210, 9, .1, .92], [430, 180, 8, .12, .98], [310, 145, 7, .08, .9], [205, 105, 6, .15, 1], [115, 66, 5, .1, .9]].forEach(([R, w, n, a, b], j) => { for (let i = 0; i < n; i++) petal(R, w, j * .43 + i * Math.PI * 2 / n, a, b); }); disc(q, 0, 0, 30, grey(.15));
+    }, { gap: 7, bend: 26 });
+  },
+  crescent(g, c, r, k) {
+    sheet(g, c, r);
+    engrave(g, c, q => {
+      const dark = lum(c[3]) > lum(c[0]), x = W * .7, y = H * .47, R = 330 * k; q.fillStyle = grey(dark ? .07 : .93); q.fillRect(0, 0, W, H);
+      const z = q.createRadialGradient(x, y, R * .7, x, y, R * 2.4); z.addColorStop(0, grey(dark ? .4 : .62)); z.addColorStop(1, grey(dark ? .07 : .93)); q.fillStyle = z; q.fillRect(0, 0, W, H);
+      q.save(); q.beginPath(); q.rect(0, 0, W, H); q.arc(x - R * .36, y - R * .14, R * .82, 0, 7); q.clip('evenodd'); disc(q, x, y, R, lin(q, x + R, y + R, x - R, y - R, grey(dark ? 1 : 0), grey(dark ? .6 : .35))); q.restore();
+      for (let i = 0; i < 34; i++) { q.save(); q.translate(r() * W * .95, r() * H * .9); line(q, star(4, 7 + r() * r() * 34, 2 + r() * 3), 1); q.fillStyle = grey(dark ? 1 : 0); q.fill(); q.restore(); }
+    }, { gap: 8, bend: 22 });
+  },
+  strap(g, c, r, k) {
+    sheet(g, c, r); const s = 300 * k, dk = lum(c[0]) < .15; g.lineJoin = 'round';
+    const tile = (x, y) => { g.save(); g.translate(x, y); for (const [col, w, o] of [[rgba('#000000', dk ? .5 : .22), 13, 4], [rgba(dk ? c[2] : c[2], dk ? .85 : .8), 9, 0], [rgba('#ffffff', dk ? .3 : .6), 2, -2]]) { g.strokeStyle = col; g.lineWidth = w; g.save(); g.translate(0, o); line(g, star(8, s * .5, s * .383), 1); g.stroke(); line(g, star(8, s * .31, s * .166, Math.PI / 8), 1); g.stroke(); line(g, star(8, s * .12, s * .092), 1); g.stroke(); g.restore(); } g.restore(); };
+    for (let i = -4; i <= 4; i++) for (let j = -3; j <= 3; j++) tile(W / 2 + i * s, H / 2 + j * s);
+  },
+  orbit(g, c, r, k) {
+    sheet(g, c, r); const n = 7 + Math.floor(r() * 5);
+    for (const [cx, cy, R, m, col] of [[W * .74, H * .5, 560 * k, n, c[3]], [W * .74, H * .5, 300 * k, n * 2, c[2]]]) { g.strokeStyle = rgba(col, .75); g.lineWidth = 1.7; for (let j = 0; j < 26; j++) { g.beginPath(); for (let i = 0; i <= 360; i++) { const t = i / 180 * Math.PI, b = R * (.66 + .3 * Math.cos(m * t + j * Math.PI * 2 / 26) * (.55 + .45 * Math.cos(j / 26 * Math.PI))); g.lineTo(cx + Math.cos(t) * b, cy + Math.sin(t) * b); } g.stroke(); } }
+  },
+  rays(g, c, r, k) {
+    sheet(g, c, r); const x = W * .86, y = H * .14, n = Math.round(110 / k); for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2, w = Math.PI / n * .55; g.fillStyle = rgba(c[3], .62); g.beginPath(); g.moveTo(x + Math.cos(t) * 150, y + Math.sin(t) * 150); g.lineTo(x + Math.cos(t - w) * 1900, y + Math.sin(t - w) * 1900); g.lineTo(x + Math.cos(t + w) * 1900, y + Math.sin(t + w) * 1900); g.fill(); }
+    for (let i = 0; i < 5; i++) { g.strokeStyle = rgba(c[3], .9); g.lineWidth = 5 - i * .7; g.beginPath(); g.arc(x, y, 132 - i * 20, 0, 7); g.stroke(); }
+  },
+  lines(g, c, r, k) {
+    sheet(g, c, r); const col = ['#d9483b', '#2f6fd0', '#f0b429', c[3], c[3]]; g.lineCap = 'round';
+    for (let q = 0; q < 3; q++) { const x = W * [.8, .22, .55][q], y = H * [.34, .72, .16][q]; for (let i = 0; i < 26; i++) { const t = q * 1.1 + .55 + (r() - .5) * .3 + (r() < .3 ? Math.PI / 2 : 0), L = (120 + r() * 420) * k, X = x + (r() - .5) * 420, Y = y + (r() - .5) * 300; g.strokeStyle = rgba(c[3], .35 + r() * .5); g.lineWidth = 1.5 + r() * 3; line(g, [[X - Math.cos(t) * L / 2, Y - Math.sin(t) * L / 2], [X + Math.cos(t) * L / 2, Y + Math.sin(t) * L / 2]]); g.stroke(); }
+      for (let i = 0; i < 5; i++) { g.save(); g.translate(x + (r() - .5) * 380, y + (r() - .5) * 260); g.rotate(q * 1.1 + .55); g.fillStyle = col[(i + q) % 5]; const w = (30 + r() * 120) * k, h = (14 + r() * 50) * k; g.fillRect(-w / 2, -h / 2, w, h); g.restore(); } } g.lineCap = 'butt';
+  },
+  meadow(g, c, r, k) {
+    sheet(g, c, r); const dk = lum(c[0]) < .15; const real = g.fillRect; ART.garden(new Proxy(g, { get: (o, p) => { if (p === 'fillRect') return (x, y, w, h) => { if (w < W) real.call(o, x, y, w, h); }; const v = o[p]; return typeof v === 'function' ? v.bind(o) : v; }, set: (o, p, v) => { o[p] = v; return true; } }), dk ? c : [mix(c[0], c[1], .5), c[1], c[2], '#ffffff'], r, k);
+  },
+});
+
 /* Emblems are original marks on a 100 by 100 grid. */
 const EMB = {
   none: ['None', 'بدون', ''],
@@ -228,7 +343,7 @@ async function paint(cv, d, width) {
   if (img) { const s = Math.max(W / img.width, H / img.height) * (d.pz || 1), w = img.width * s, q = img.height * s; g.drawImage(img, (W - w) * (d.px ?? .5), (H - q) * (d.py ?? .5), w, q); }
   else (ART[d.f] || ART.metal)(g, d.c, rng(d.s), d.k || 1);
   g.restore(); g.globalAlpha = 1; g.lineJoin = 'miter'; g.lineCap = 'butt';
-  g.fillStyle = g.createPattern(grainTile(), 'repeat'); g.fillRect(0, 0, W, H);
+  g.globalAlpha = LUX[d.f] && !d.ph ? .3 : 1; g.fillStyle = g.createPattern(grainTile(), 'repeat'); g.fillRect(0, 0, W, H); g.globalAlpha = 1;   // less grain on metal keeps the PNG under 4 MB
   if (d.m === 'gloss') { g.fillStyle = lin(g, 0, 0, W * .5, H, 'rgba(255,255,255,.3)', 'rgba(255,255,255,.04)'); g.beginPath(); g.moveTo(0, 0); g.lineTo(W * .74, 0); g.quadraticCurveTo(W * .4, H * .5, 0, H * .62); g.fill(); }
   if (d.m === 'metal') fill(g, lin(g, 0, H * .1, W, H * .9, 'rgba(255,255,255,0)', 'rgba(255,255,255,.26)', 'rgba(0,0,0,.12)', 'rgba(255,255,255,.2)', 'rgba(0,0,0,.14)'));
   if (d.m === 'holo') { g.globalCompositeOperation = 'soft-light'; fill(g, lin(g, 0, 0, W, H, '#ff5fa2', '#ffd35f', '#5fffb0', '#5fb8ff', '#c98bff', '#ff5fa2')); g.globalCompositeOperation = 'source-over'; }
