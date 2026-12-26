@@ -1,4 +1,4 @@
-# Wajh card studio
+# Talon card studio
 
 A phone-first web app for designing the face of a payment card. English and Arabic, no build step, no server.
 
@@ -15,6 +15,8 @@ A phone-first web app for designing the face of a payment card. English and Arab
 Open http://localhost:8000. Hosted on any HTTPS static host, it can be added to the Home Screen, works offline and can tilt the card with the phone.
 
 ## iPhone app
+
+The app is called Talon. The Xcode project, target and bundle identifier keep the first working name, Wajh, so updates replace the installed app and keep its saved cards.
 
 `ios/Wajh.xcodeproj` wraps the same studio in an iPhone app (iOS 16 or later). It works offline, moves the card's light as you tilt the phone, saves to Photos, shares or AirDrops the card image, and keeps the wallet on the phone. "Describe a card" needs claude.ai, so it is not in the app.
 

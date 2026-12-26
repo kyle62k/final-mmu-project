@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Wajh on this Mac, installs it on the iPhone connected by USB, and opens it.
+# Builds Talon on this Mac, installs it on the iPhone connected by USB, and opens it.
 # Run:  bash card-studio/ios/install.sh
 # Optional: WAJH_TEAM=ABCDE12345 or WAJH_DEVICE=<udid> to choose when there is more than one.
 cd "$(dirname "$0")" || exit 1
@@ -57,5 +57,5 @@ xcodebuild -project Wajh.xcodeproj -scheme Wajh -configuration Debug -destinatio
 say "4/4 Installing on $NAME. Keep it unlocked."
 xcrun devicectl device install app --device "$UDID" "$OUT/data/Build/Products/Debug-iphoneos/Wajh.app" >"$LOG" 2>&1 ||
   stop "The install failed. Copy the lines below to Claude." "$(grep -vE '^ *$' "$LOG" | tail -12)"
-if xcrun devicectl device process launch --device "$UDID" "$BUNDLE" >"$LOG" 2>&1; then say "DONE. Wajh is open on $NAME."
-else say "INSTALLED, but it could not open by itself."; echo "  On the phone: Settings > General > VPN & Device Management, tap your Apple ID, then Trust."; echo "  Then unlock the phone and tap the Wajh icon."; grep -vE '^ *$' "$LOG" | tail -4; fi
+if xcrun devicectl device process launch --device "$UDID" "$BUNDLE" >"$LOG" 2>&1; then say "DONE. Talon is open on $NAME."
+else say "INSTALLED, but it could not open by itself."; echo "  On the phone: Settings > General > VPN & Device Management, tap your Apple ID, then Trust."; echo "  Then unlock the phone and tap the Talon icon."; grep -vE '^ *$' "$LOG" | tail -4; fi

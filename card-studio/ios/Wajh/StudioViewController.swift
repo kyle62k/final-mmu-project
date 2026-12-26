@@ -116,7 +116,7 @@ extension StudioViewController: WKScriptMessageHandlerWithReply {
             case "photo", "share":
                 guard let text = body["data"] as? String, let png = Data(base64Encoded: text) else { return (nil, "bad image") }
                 if action == "photo" { return (try await Self.addToPhotos(png), nil) }
-                try share(png, name: body["name"] as? String ?? "wajh-card.png")
+                try share(png, name: body["name"] as? String ?? "talon-card.png")
             default:
                 return (nil, "unknown action")
             }

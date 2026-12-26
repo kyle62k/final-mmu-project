@@ -1,4 +1,4 @@
-/* Wajh card engine: every design is drawn from a few numbers, so it exports sharp at any size.
+/* Talon card engine: every design is drawn from a few numbers, so it exports sharp at any size.
    A design: {f:family, c:[deep,mid,accent,line], s:seed, k:scale, m:finish, e:emblem, z:emblem size,
               n:text, b:border, h:chip, ph:photo data URL, px,py,pz:photo position and zoom} */
 const W = 1536, H = 969;
