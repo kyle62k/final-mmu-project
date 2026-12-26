@@ -9,6 +9,7 @@ final class StudioViewController: UIViewController {
     private let motion = CMMotionManager()
     private let tick = UISelectionFeedbackGenerator()
     private let done = UINotificationFeedbackGenerator()
+    private let slam = UIImpactFeedbackGenerator(style: .heavy)
     private var restPitch: Double?
     private var lightBar = false
 
@@ -110,7 +111,11 @@ extension StudioViewController: WKScriptMessageHandlerWithReply {
                 guard let key = body["k"] as? String, let json = body["v"] as? String else { return (nil, "bad message") }
                 try vault.save(json, for: key)
             case "buzz":
-                if body["k"] as? String == "done" { done.notificationOccurred(.success) } else { tick.selectionChanged() }
+                switch body["k"] as? String {
+                case "done": done.notificationOccurred(.success)
+                case "slam": slam.impactOccurred()
+                default: tick.selectionChanged()
+                }
             case "bar":
                 paintBar(body["c"] as? String ?? "", light: body["light"] as? Bool ?? false)
             case "photo", "share":
