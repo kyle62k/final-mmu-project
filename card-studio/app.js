@@ -167,5 +167,5 @@ Promise.all([use('db'), use('user')]).then(async ([d, u]) => { const id = d && u
   d.collection('data/users/' + id).onSnapshot(s => { if (s.metadata?.fromCache) return; const first = !db; db = d; home = id; const far = s.docs.map(q => { const v = q.data(); let c = {}; try { c = JSON.parse(v.d); } catch {} return { id: q.id, o: +v.o || 0, d: clean(c) }; }), ids = new Set(far.map(x => x.id)), mine = cards.filter(x => !ids.has(x.id) && (x.u || x.d.ph)); cards = [...far, ...mine].sort((a, b) => a.o - b.o); keep(); badge(); if (first) mine.forEach(push); if (view === 'wallet') wallet(); }, () => {});
 }).catch(() => {});
 
-if (alone && location.protocol.startsWith('http')) { document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wajh">'); navigator.serviceWorker?.register('sw.js').catch(() => {}); }
+if (alone && location.protocol.startsWith('http')) { navigator.serviceWorker?.register('sw.js').catch(() => {}); }
 }
